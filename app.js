@@ -20,6 +20,7 @@ async function loadIndex() {
   DATA = await r.json();
   DATA.objects.forEach(o => BY_ID.set(o.id, o));
   const sn = $("#stat-n"); if (sn) sn.textContent = DATA.n.toLocaleString("en-US");
+  const so = $("#stat-obs"); if (so && DATA.n_obs_total) so.textContent = (DATA.n_obs_total / 1e6).toFixed(0) + "M";
 }
 async function loadVec() {
   if (VEC) return VEC;
@@ -133,7 +134,7 @@ function card(o, { showFold = true, small = false, extra = "" } = {}) {
     <div class="title"><span class="name"><a href="#obj/${o.id}">${label(o)}</a></span><span class="num">${jpl(o) ? `<a href="${jpl(o)}" target="_blank" rel="noopener" title="Open in JPL Small-Body Database">${numLabel(o)} ↗</a>` : numLabel(o)}</span></div>
     <canvas></canvas>
     <div class="row"><span>Catalogue period</span><b>${o.P_lcdb != null ? fmt(o.P_lcdb) + " h" : "unknown"}</b></div>
-    <div class="row"><span>Model estimate</span><b>${fmt(o.P_model, 1)} h · ${DATA.bands[o.band]}</b></div>
+    <div class="row"><span>Model estimate${o.seen ? " *" : ""}</span><b>${fmt(o.P_model, 1)} h · ${DATA.bands[o.band]}</b></div>
     ${extra}
     <div class="actions">${showFold ? `<button class="btn small fold">fold</button>` : ""}<span class="note fold-note"></span></div>`;
   const cv = $("canvas", el);
@@ -155,7 +156,7 @@ function card(o, { showFold = true, small = false, extra = "" } = {}) {
 
 /* ---------- hero ---------- */
 async function hero() {
-  const pool = DATA.objects.filter(o => o.name && o.P_lcdb && o.P_lcdb > 2.5 && o.P_lcdb < 40 && o.amp >= 0.3 && o.nobs >= 700 && !o.bogus && o.win && o.theta != null && (o.nwin ?? 0) >= 120)
+  const pool = DATA.objects.filter(o => o.name && !o.seen && o.P_lcdb && o.P_lcdb > 2.5 && o.P_lcdb < 40 && o.amp >= 0.3 && o.nobs >= 700 && !o.bogus && o.win && o.theta != null && (o.nwin ?? 0) >= 120)
     .sort((a, b) => a.theta - b.theta).slice(0, 25);
   const o = pool[Math.floor(Math.random() * pool.length)];
   const lc = await loadLC(o.id);
@@ -182,7 +183,7 @@ async function hero() {
 /* ---------- room I ---------- */
 function gallery() {
   const pool = DATA.objects
-    .filter(o => o.name && o.P_lcdb && o.P_lcdb > 2.5 && o.P_lcdb < 40 && o.amp >= 0.25 && o.nobs >= 500 && !o.bogus && o.win && o.theta != null && (o.nwin ?? 0) >= 120)
+    .filter(o => o.name && !o.seen && o.P_lcdb && o.P_lcdb > 2.5 && o.P_lcdb < 40 && o.amp >= 0.25 && o.nobs >= 500 && !o.bogus && o.win && o.theta != null && (o.nwin ?? 0) >= 120)
     .sort((a, b) => a.theta - b.theta).slice(0, 80);
   // spread across period bands so the room is not twelve twins
   const pick = [], seen = {};
@@ -331,7 +332,7 @@ function roomIII() {
 function game() {
   const box = $("#game-box");
   let score = 0, rounds = 0;
-  const pool = DATA.objects.filter(o => o.P_lcdb && o.P_lcdb > 2.5 && o.P_lcdb < 40 && o.amp >= 0.2 && o.nobs >= 400 && !o.bogus && o.win && o.theta != null && o.theta < 0.35 && (o.nwin ?? 0) >= 100);
+  const pool = DATA.objects.filter(o => !o.seen && o.P_lcdb && o.P_lcdb > 2.5 && o.P_lcdb < 40 && o.amp >= 0.2 && o.nobs >= 400 && !o.bogus && o.win && o.theta != null && o.theta < 0.35 && (o.nwin ?? 0) >= 100);
   const round = async () => {
     const o = pool[Math.floor(Math.random() * pool.length)];
     const P = o.P_lcdb;

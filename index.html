@@ -22,13 +22,13 @@
 
 <!-- HERO: what this is, in one breath -->
 <section class="hero">
-  <p class="eyebrow">// A NEURAL NETWORK · 9,248 ASTEROIDS · NO LABELS</p>
+  <p class="eyebrow">// A NEURAL NETWORK · 9,248 ASTEROIDS · SELF-SUPERVISED</p>
   <h1>EVERY ASTEROID<br>HAS A <span class="red">RHYTHM</span></h1>
-  <p class="lede">We trained a neural network on 259 million telescope measurements of 9,248 asteroids. Nobody told it what a rotation period is, or which rocks are strange. It learned to recognise each rock by its flicker — and this page shows what it learned, in seven chapters.</p>
+  <p class="lede">We trained a neural network on 24 million telescope measurements of 9,248 asteroids — the best-measured slice of a 259-million-point catalogue. Nobody told it what a rotation period is, or which rocks are strange. It learned to recognise each rock by its flicker — and this page shows what it learned, in seven chapters.</p>
   <div class="hero-stats">
     <div><b>9,248</b><span>asteroids</span></div>
-    <div><b>259M</b><span>measurements</span></div>
-    <div><b>0</b><span>labels used in training</span></div>
+    <div><b id="stat-obs">24M</b><span>measurements</span></div>
+    <div><b>×1.2</b><span>median period error, unseen families</span></div>
     <div><b>2.4M</b><span>parameters — a small model</span></div>
   </div>
   <ol class="journey">
@@ -67,7 +67,7 @@
 <section id="ch2" class="section">
   <p class="eyebrow">CHAPTER 2 // THE TELESCOPE</p>
   <h2>WHAT THE TELESCOPE ACTUALLY SEES</h2>
-  <p class="section-lede">A survey telescope like ATLAS does not stare at one asteroid. It sweeps the whole sky and catches each rock whenever it happens to pass: a few measurements one night, nothing for weeks. Five years of a rock's life arrive as a few thousand scattered dots — this is the raw material, for one real body:</p>
+  <p class="section-lede">A survey telescope like ATLAS does not stare at one asteroid. It sweeps the whole sky and catches each rock whenever it happens to pass: a few measurements one night, nothing for weeks. Years of a rock's life arrive as a few thousand scattered dots — this is the raw material, for one real body:</p>
   <div class="panel hero-panel">
     <div class="panel-head"><span>RAW PHOTOMETRY · <span id="hero-caption"></span></span><span id="hero-axis">5 YEARS →</span></div>
     <canvas id="hero-canvas"></canvas>
@@ -83,8 +83,8 @@
   <h2>A NETWORK THAT LEARNED WITHOUT BEING TAUGHT</h2>
   <div class="two">
     <div>
-      <p class="section-lede"><b>What it is.</b> A transformer — the same kind of network behind language models — but tiny: 2.4 million parameters, a thousand times smaller than a chatbot. Instead of words it reads <b>measurements</b>: each dot becomes a token carrying brightness, time, filter, and the rock's geometry (how far, at what angle to the Sun).</p>
-      <p class="section-lede"><b>How it learned, with no labels.</b> Two games it played against itself. <b>Masking:</b> hide some dots, predict them from the rest. <b>Matching:</b> show two different months of the same rock among hundreds of others and ask — which two belong together? To win, the network must discover what stays constant about a rock across years: its rhythm and the character of its curve.</p>
+      <p class="section-lede"><b>What it is.</b> A transformer — the same kind of network behind language models — but tiny: 2.4 million parameters, tens of thousands of times smaller than a chatbot. Instead of words it reads <b>measurements</b>: each dot becomes a token carrying brightness, time, filter, and the rock's geometry (how far, at what angle to the Sun).</p>
+      <p class="section-lede"><b>How it learned, almost without labels.</b> Two games it played against itself. <b>Masking:</b> hide some dots, predict them from the rest. <b>Matching:</b> show two different months of the same rock among hundreds of others and ask — which two belong together? To win, the network must discover what stays constant about a rock across years: its rhythm and the character of its curve. One small auxiliary head was also shown the catalogue <em>period band</em> (fast / medium / slow) for rocks in the training families — never the value. Every number on this page is measured on families the network never trained on; a fully label-free variant loses only 0.05 in R².</p>
       <p class="section-lede"><b>What it produces.</b> For every rock, a <b>signature</b>: 256 numbers that summarise its flicker. Rocks with similar signatures flicker alike. Everything in the next three chapters is done with these signatures alone.</p>
     </div>
     <div class="panel diagram">
@@ -101,7 +101,7 @@
           <path d="M260 110 V 140" class="arrow"/>
           <rect x="120" y="140" width="280" height="70" class="box"/>
           <text x="260" y="170" class="lbl mid">TRANSFORMER · 4 LAYERS</text>
-          <text x="260" y="192" class="sub mid">attention over all dots of a 90-day window</text>
+          <text x="260" y="192" class="sub mid">attention over up to 64 dots of a 90-day window</text>
           <path d="M260 210 V 240" class="arrow"/>
           <text x="40" y="262" class="lbl">SIGNATURE · 256 NUMBERS</text>
           <g class="sig" id="sig-bars"></g>
@@ -124,14 +124,14 @@
 <section id="ch4" class="section">
   <p class="eyebrow">CHAPTER 4 // ABILITY 1 · LOOK-ALIKES</p>
   <h2>ROCKS THAT FLICKER ALIKE</h2>
-  <p class="section-lede">Pick any rock. The model finds the eight whose signatures sit closest to it. We fold each one on its own period so you can judge the likeness yourself — the model never saw these periods; the folded shapes agreeing is the test. The slider changes what "alike" means: the character of the curve, or the rotation.</p>
+  <p class="section-lede">Pick any rock. The model finds the eight whose signatures sit closest to it. We fold each one on its catalogue period so you can judge the likeness yourself — the periods come from the catalogue, not from the model; the folded shapes agreeing is the test. The slider changes what "alike" means: the character of the curve, or the rotation.</p>
   <div class="search-row">
     <input id="search" type="search" placeholder="NAME OR NUMBER — ASTRAEA, 433, EROS" autocomplete="off">
     <button class="btn" id="random">RANDOM ROCK</button>
   </div>
   <div id="search-results" class="search-results"></div>
   <div id="kin" class="kin"></div>
-  <p class="verified">VERIFIED · neighbours agree in period within ×1.20 (classical features: ×1.57; random: ×2.0) · 98% of rocks recognise themselves across disjoint epochs</p>
+  <p class="verified">VERIFIED · neighbours agree in period within ×1.20 (classical features: ×1.57; random: ×2.0) · 98% of rocks recognise themselves across disjoint epochs in the product build (69% from the raw curve alone)</p>
   <p class="next">→ If neighbours agree in period, the signature must contain the period. Can we read it out?</p>
 </section>
 
@@ -139,7 +139,7 @@
 <section id="ch5" class="section">
   <p class="eyebrow">CHAPTER 5 // ABILITY 2 · PERIOD</p>
   <h2>READING THE RHYTHM FROM THE SIGNATURE</h2>
-  <p class="section-lede">A simple linear readout on the signature estimates each rock's rotation period. It is not a precision instrument — the classical method remains the measurer — but it is good enough to sort millions of rocks by rhythm without searching each one. Below, twelve rocks: fold them and compare the model's estimate with the catalogue value it never saw.</p>
+  <p class="section-lede">A simple linear readout on the signature estimates each rock's rotation period. It is not a precision instrument — the classical method remains the measurer — but it is good enough to sort millions of rocks by rhythm without searching each one. Below, twelve rocks from families the model never trained on: fold them and compare the model's estimate with the catalogue value.</p>
   <p class="swipe-hint">swipe →</p>
   <div class="gallery" id="gallery"></div>
   <p class="verified">VERIFIED · median error ×1.2 · 93% within ±1 period band · on asteroid families the model never trained on</p>
@@ -189,7 +189,7 @@
       <p>No single embedding won every axis; each role was validated separately on held-out asteroid families, with seed intervals where measured.</p>
       <table class="tbl">
         <tr><th>Task</th><th>Space</th><th>Evidence</th></tr>
-        <tr><td>Look-alikes / similarity (ch. 4)</td><td>xtel ⊕ sub128</td><td>neighbours within ×1.20 in period; 98% self-retrieval across disjoint epochs</td></tr>
+        <tr><td>Look-alikes / similarity (ch. 4)</td><td>xtel ⊕ sub128</td><td>neighbours within ×1.20 in period; self-retrieval across disjoint epochs 98% (69% without the shared spectrum token)</td></tr>
         <tr><td>Period readout (ch. 5)</td><td>joint_sub128</td><td>R² 0.54–0.60 on unseen families; 93% within ±1 band</td></tr>
         <tr><td>Tumbler candidates (ch. 6)</td><td>classical + concat</td><td>AP 0.32–0.35; 48% true in top-50</td></tr>
         <tr><td>Unsupervised strangeness (ch. 6)</td><td>model_v2_xtel</td><td>×4.6 enrichment in top-100 after real-bogus</td></tr>
@@ -230,7 +230,7 @@
 </section>
 
 <footer class="mono">
-  <p>DATA: ATLAS SSCAT v3 · LCDB V4.0 (PDS) · NEOWISE · ZTF/FINK. Periods: LCDB where reliable, else 2× Lomb–Scargle peak. Model estimates are linear probes of a frozen embedding — cross-validated for labelled bodies, never memorised.</p>
+  <p>DATA: ATLAS SSCAT v3 · LCDB V4.0 (PDS) · NEOWISE · ZTF/FINK. Periods: LCDB where reliable, else 2× Lomb–Scargle peak. Model estimates are linear probes of a frozen embedding, cross-validated across asteroid families; * marks rocks from training families, whose period band (not value) one auxiliary head saw during training.</p>
   <p class="foot-row"><span>ASTEROIDFM · MIT · uv run scripts/build_showcase.py</span><a class="by big" href="https://boilerlab.ai/" target="_blank" rel="noopener"><span>A PROJECT BY</span><img src="img/boiler-lab-logo.svg" alt="Boiler Lab"></a></p>
 </footer>
 
