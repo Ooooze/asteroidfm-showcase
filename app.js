@@ -404,8 +404,8 @@ function route(initial = false) {
 }
 
 
-/* ---------- 01: simulated rock + live brightness ---------- */
-function rock() {
+/* ---------- 01: simulated asteroid + live brightness ---------- */
+function asteroid() {
   const cv = $("#rock-canvas"), tr = $("#rock-trace"), sl = $("#rock-elong");
   if (!cv) return;
   const N = 180;                       // render resolution
@@ -529,7 +529,7 @@ function belt() {
 /* ---------- boot ---------- */
 (async () => {
   await loadIndex();
-  hero(); gallery(); roomII(); roomIII(); game(); rock(); belt();
+  hero(); gallery(); roomII(); roomIII(); game(); asteroid(); belt();
   const sb = $("#sig-bars");
   if (sb) { let s = ""; for (let i = 0; i < 48; i++) { const hgt = 6 + 22 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .37)); s += `<rect class="${i >= 24 ? "rot" : ""}" x="${40 + i * 9}" y="${300 - hgt}" width="6" height="${hgt}"/>`; } sb.innerHTML = s; }
   $("#modal-close").onclick = closeModal;
@@ -537,7 +537,7 @@ function belt() {
   addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
   addEventListener("hashchange", () => route(false));
   route(true);
-  // Look-alikes never opens empty: Eros (433) — the rock from the photos in Chapter 1.
+  // Look-alikes never opens empty: Eros (433) — the asteroid from the photos in Chapter 1.
   if (!location.hash.startsWith("#kin/")) { const eros = BY_ID.get("00433"); if (eros) showKin(eros, false); }   // no hash on auto-preload: a reload must stay at the top
   const cta = $("#cta-explore");
   if (cta) cta.onclick = e => { e.preventDefault(); const o = BY_ID.get("00433"); if (o) showKin(o); $("#ch4").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); };
