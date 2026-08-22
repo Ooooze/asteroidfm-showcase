@@ -177,6 +177,19 @@ async function hero() {
     $("#hero-axis").textContent = folded ? `ONE ROTATION · ${fmt(P)} H →` : "5 YEARS →";
   };
   btn.onclick = toggle;
+  // Attention-triggered reveal: fold once, ~1.5 s after the panel has been
+  // at least 70% in view (not on load, not on every scroll), and never
+  // when the viewer prefers reduced motion. The button remains for replay.
+  if (!REDUCED && "IntersectionObserver" in window) {
+    let timer = null, fired = false;
+    const io = new IntersectionObserver(entries => {
+      const e = entries[0];
+      if (e.isIntersecting && e.intersectionRatio >= 0.7) {
+        if (!timer) timer = setTimeout(() => { if (!fired && !folded) { fired = true; toggle(); } io.disconnect(); }, 1500);
+      } else if (timer) { clearTimeout(timer); timer = null; }
+    }, { threshold: [0.7] });
+    io.observe(cv.closest(".panel") || cv);
+  }
 }
 
 /* ---------- room I ---------- */
