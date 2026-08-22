@@ -238,3 +238,7 @@ canvas{max-width:100%}
   .figs figure{flex:0 0 84%;scroll-snap-align:start}
   .figs::after{content:"";flex:0 0 6px}
 }
+.hooks{list-style:none;padding:0;margin:18px 0 6px;max-width:64ch;display:grid;gap:10px}
+.hooks li{padding-left:18px;position:relative;font-size:.98rem;line-height:1.5}
+.hooks li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--red)}
+.hooks b{color:var(--ink)}
