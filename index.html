@@ -15,7 +15,7 @@
 <header class="bar">
   <div class="bar-left"><span class="led"></span><a class="brand" href="#">ASTEROIDFM</a></div>
   <nav class="bar-nav">
-    <a href="#ch1">1 ROCK</a><a href="#ch2">2 TELESCOPE</a><a href="#ch3">3 MODEL</a><a href="#ch4">4 LOOK-ALIKES</a><a href="#ch5">5 PERIOD</a><a href="#ch6">6 ANOMALY</a><a href="#ch7">7 MAP</a><a href="#ch8">SPEC</a><a href="#ch9">USES</a>
+    <a href="#ch1">STORY</a><a href="#ch4">EXPLORE</a><a href="#ch8">METHODS</a><a href="https://github.com/Ooooze/asteroidfm-showcase" target="_blank" rel="noopener">CODE</a>
   </nav>
   <a class="by" href="https://boilerlab.ai/" target="_blank" rel="noopener" title="Boiler Lab"><span>BY</span><img src="img/boiler-lab-logo.svg" alt="Boiler Lab"></a>
 </header>
@@ -30,13 +30,17 @@
     <li><b>Tell how fast a rock spins.</b> From the flicker alone, within 20% half the time.</li>
     <li><b>Spot the odd ones.</b> Every second rock it flags really is strange.</li>
   </ul>
-  <p class="lede">Real data. Click a rock.</p>
+  <p class="takeaway">A fast way to search millions of sparse light curves for similar, rotating, and unusual objects.</p>
+  <div class="cta">
+    <a class="btn primary" href="#kin/00433" id="cta-explore">EXPLORE REAL ASTEROIDS</a>
+    <a class="btn" href="https://github.com/Ooooze/asteroidfm-showcase" target="_blank" rel="noopener">VIEW CODE &amp; DATA</a>
+  </div>
   <div class="hero-stats">
     <div><b>×1.2</b><span>look-alikes agree in spin</span></div>
     <div><b>±20%</b><span>spin guess, half the time</span></div>
-    <div><b>1 in 2</b><span>of its “weird” list is truly weird</span></div>
-    <div><b>98/100</b><span>recognises a rock years later</span></div>
+    <div><b>1 in 2</b><span>of its “odd” list is truly odd</span></div>
   </div>
+  <p class="proof mono"><a href="#ch8">METHODS</a> · <a href="https://github.com/Ooooze/asteroidfm-showcase" target="_blank" rel="noopener">CODE</a> · <a href="#data">DATA</a> — every number above is from held-out tests</p>
   <ol class="journey">
     <li><a href="#ch1">The rock</a></li><li><a href="#ch2">The telescope</a></li><li><a href="#ch3">The model</a></li><li><a href="#ch4">Look-alikes</a></li><li><a href="#ch5">Period</a></li><li><a href="#ch6">Anomalies</a></li><li><a href="#ch7">The map</a></li>
   </ol>
@@ -235,7 +239,7 @@
   <p class="next">→ Built by <a href="https://boilerlab.ai/" target="_blank" rel="noopener">Boiler Lab</a>. Every number here is from a held-out test; the limits are on the spec sheet.</p>
 </section>
 
-<footer class="mono">
+<footer class="mono" id="data">
   <p>DATA: ATLAS SSCAT v3 · LCDB V4.0 (PDS) · NEOWISE · ZTF/FINK. Periods: LCDB where reliable, else 2× Lomb–Scargle peak. Model estimates are linear probes of a frozen embedding, cross-validated across asteroid families; * marks rocks from training families, whose period band (not value) one auxiliary head saw during training.</p>
   <p class="foot-row"><span>ASTEROIDFM · MIT · uv run scripts/build_showcase.py</span><a class="by big" href="https://boilerlab.ai/" target="_blank" rel="noopener"><span>A PROJECT BY</span><img src="img/boiler-lab-logo.svg" alt="Boiler Lab"></a></p>
 </footer>

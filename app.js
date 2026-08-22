@@ -306,7 +306,7 @@ function roomII() {
     const pool = DATA.objects.filter(o => o.name && !o.bogus && o.lc);
     showKin(pool[Math.floor(Math.random() * pool.length)]);
   };
-  $("#kin").innerHTML = `<div class="empty">Search for a body, or press RANDOM.</div>`;
+  
 }
 
 /* ---------- room III ---------- */
@@ -400,7 +400,7 @@ function closeModal() { $("#modal").classList.add("hidden"); if (location.hash.s
 function route(initial = false) {
   const h = location.hash;
   if (h.startsWith("#obj/")) { const o = BY_ID.get(h.slice(5)); if (o) modal(o); }
-  else if (initial && h.startsWith("#kin/")) { const o = BY_ID.get(h.slice(5)); if (o) { showKin(o); $("#ch4").scrollIntoView(); } }
+  else if (h.startsWith("#kin/")) { const o = BY_ID.get(h.slice(5)); if (o) { showKin(o); if (!initial) $("#ch4").scrollIntoView({ behavior: "smooth" }); else $("#ch4").scrollIntoView(); } }
 }
 
 
@@ -537,5 +537,9 @@ function belt() {
   addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
   addEventListener("hashchange", () => route(false));
   route(true);
+  // Look-alikes never opens empty: Eros (433) — the rock from the photos in Chapter 1.
+  if (!location.hash.startsWith("#kin/")) { const eros = BY_ID.get("00433"); if (eros) showKin(eros); }
+  const cta = $("#cta-explore");
+  if (cta) cta.onclick = e => { e.preventDefault(); const o = BY_ID.get("00433"); if (o) showKin(o); $("#ch4").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); };
 })();
 })();

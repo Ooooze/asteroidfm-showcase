@@ -242,3 +242,10 @@ canvas{max-width:100%}
 .hooks li{padding-left:18px;position:relative;font-size:.98rem;line-height:1.5}
 .hooks li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--red)}
 .hooks b{color:var(--ink)}
+
+.takeaway{font-size:.98rem;color:var(--muted);max-width:60ch;margin:6px 0 18px;border-left:2px solid var(--red);padding-left:12px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.cta .btn{padding:13px 22px;font-size:.8rem}
+.proof{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:-8px 0 14px}
+.proof a{color:var(--red-ink)}
+.bar-nav a{font-size:.78rem}
