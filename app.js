@@ -261,6 +261,8 @@ async function showKin(o, writeHash = true) {
         <span>Albedo</span><b>${fmt(o.albedo, 2)}</b>
         <span>Taxonomy</span><b>${o.taxon ?? "—"}</b>
         <span>Observations</span><b>${o.nobs?.toLocaleString("en-US") ?? "—"}</b>
+        <span>Strangeness rank</span><b>${o.arank != null ? `${o.arank} of ${DATA.n_clean.toLocaleString("en-US")}` : "not ranked (noisy data)"}</b>
+        <span>Tumbler score</span><b>${fmt(o.tscore)}${o.tscore >= 0.5 ? " · candidate" : ""}</b>
         <span>Flags</span><b>${[o.tum && "tumbler", o.bin && "binary", o.bogus && "noisy data"].filter(Boolean).join(", ") || "—"}</b>
       </div>
       </div>
