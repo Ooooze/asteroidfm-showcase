@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsteroidFM</title>
+<meta name="description" content="A neural network trained on 259 million telescope measurements learned to recognise 9,248 asteroids by their flicker. This is what it learned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="bar-left"><span class="led"></span><a class="brand" href="#">ASTEROIDFM</a></div>
+  <nav class="bar-nav">
+    <a href="#ch1">1 ROCK</a><a href="#ch2">2 TELESCOPE</a><a href="#ch3">3 MODEL</a><a href="#ch4">4 LOOK-ALIKES</a><a href="#ch5">5 PERIOD</a><a href="#ch6">6 ANOMALY</a><a href="#ch7">7 MAP</a><a href="#ch8">SPEC</a>
+  </nav>
+  <a class="by" href="https://boilerlab.ai/" target="_blank" rel="noopener" title="Boiler Lab"><span>BY</span><img src="img/boiler-lab-logo.svg" alt="Boiler Lab"></a>
+</header>
+
+<!-- HERO: what this is, in one breath -->
+<section class="hero">
+  <p class="eyebrow">// A NEURAL NETWORK · 9,248 ASTEROIDS · NO LABELS</p>
+  <h1>EVERY ASTEROID<br>HAS A <span class="red">RHYTHM</span></h1>
+  <p class="lede">We trained a neural network on 259 million telescope measurements of 9,248 asteroids. Nobody told it what a rotation period is, or which rocks are strange. It learned to recognise each rock by its flicker — and this page shows what it learned, in seven chapters.</p>
+  <div class="hero-stats">
+    <div><b>9,248</b><span>asteroids</span></div>
+    <div><b>259M</b><span>measurements</span></div>
+    <div><b>0</b><span>labels used in training</span></div>
+    <div><b>2.4M</b><span>parameters — a small model</span></div>
+  </div>
+  <ol class="journey">
+    <li><a href="#ch1">The rock</a></li><li><a href="#ch2">The telescope</a></li><li><a href="#ch3">The model</a></li><li><a href="#ch4">Look-alikes</a></li><li><a href="#ch5">Period</a></li><li><a href="#ch6">Anomalies</a></li><li><a href="#ch7">The map</a></li>
+  </ol>
+</section>
+
+<!-- CH1 -->
+<section id="ch1" class="section">
+  <p class="eyebrow">CHAPTER 1 // THE ROCK</p>
+  <h2>WHY A ROCK BLINKS</h2>
+  <div class="two">
+    <div>
+      <p class="section-lede">An asteroid is a lump of rock or metal, a few kilometres across, left over from the birth of the Solar System. It is not round. And it spins — typically once every few hours.</p>
+      <p class="section-lede">As it turns, it shows the Sun a wide face, then a narrow one. The sunlight it reflects toward us rises and falls. That rise and fall is its <b>light curve</b>, and it is the only thing a distant telescope can see of the rock's shape. Two humps per turn: one for each long side.</p>
+      <p class="section-lede">On the right: a simulated rock and the brightness it would send to Earth. Drag the slider to squash it.</p>
+    </div>
+    <div class="rock">
+      <div class="panel"><div class="panel-head"><span>SIMULATED BODY</span><span id="rock-phase">φ 0°</span></div><canvas id="rock-canvas"></canvas></div>
+      <div class="panel"><div class="panel-head"><span>ITS BRIGHTNESS, LIVE</span><span class="red">● live</span></div><canvas id="rock-trace"></canvas>
+        <div class="slider"><span>round</span><input id="rock-elong" type="range" min="0" max="100" value="55"><span>elongated</span></div></div>
+    </div>
+  </div>
+  <p class="swipe-hint">swipe →</p>
+  <div class="figs" id="figs-rocks">
+    <figure><img src="img/eros.jpg" alt="Asteroid Eros photographed by NEAR Shoemaker"><figcaption><b>(433) EROS</b>NEAR Shoemaker, 2000 · 34 km · spins in 5.27 h</figcaption></figure>
+    <figure><img src="img/vesta.jpg" alt="Asteroid Vesta photographed by Dawn"><figcaption><b>(4) VESTA</b>Dawn, 2011 · 525 km · spins in 5.34 h</figcaption></figure>
+    <figure><img src="img/ida.jpg" alt="Asteroid Ida with its moon Dactyl, Galileo"><figcaption><b>(243) IDA + DACTYL</b>Galileo, 1993 · 32 km · a rock with a moon</figcaption></figure>
+    <figure><img src="img/mathilde.jpg" alt="Asteroid Mathilde photographed by NEAR Shoemaker"><figcaption><b>(253) MATHILDE</b>NEAR Shoemaker, 1997 · 53 km · spins in 17.4 days</figcaption></figure>
+  </div>
+  <p class="note">Only a few dozen asteroids have ever been photographed up close. For the other hundreds of thousands — including every rock on this page — the flicker is all we have. Images: NASA/JPL-Caltech, public domain.</p>
+  <p class="next">→ So the light curve carries the rock's shape and spin. The catch is what a telescope actually records.</p>
+</section>
+
+<!-- CH2 -->
+<section id="ch2" class="section">
+  <p class="eyebrow">CHAPTER 2 // THE TELESCOPE</p>
+  <h2>WHAT THE TELESCOPE ACTUALLY SEES</h2>
+  <p class="section-lede">A survey telescope like ATLAS does not stare at one asteroid. It sweeps the whole sky and catches each rock whenever it happens to pass: a few measurements one night, nothing for weeks. Five years of a rock's life arrive as a few thousand scattered dots — this is the raw material, for one real body:</p>
+  <div class="panel hero-panel">
+    <div class="panel-head"><span>RAW PHOTOMETRY · <span id="hero-caption"></span></span><span id="hero-axis">5 YEARS →</span></div>
+    <canvas id="hero-canvas"></canvas>
+    <div class="panel-foot"><button class="btn primary" id="hero-fold">FOLD THE NOISE</button><span class="note">Wrap the best 90 days of observations on the rock's rotation period — and the shape from Chapter 1 appears.</span></div>
+  </div>
+  <p class="section-lede">Folding works when you already know the period. Finding it is the classical job of astronomy: try every possible period and keep the one that makes the dots line up. It works — for one rock at a time. The next sky survey, Rubin/LSST, will deliver <b>millions</b> of rocks. That is where the model comes in.</p>
+  <p class="next">→ What if a machine could learn the rhythm directly from the dots, for all rocks at once?</p>
+</section>
+
+<!-- CH3 -->
+<section id="ch3" class="section">
+  <p class="eyebrow">CHAPTER 3 // THE MODEL</p>
+  <h2>A NETWORK THAT LEARNED WITHOUT BEING TAUGHT</h2>
+  <div class="two">
+    <div>
+      <p class="section-lede"><b>What it is.</b> A transformer — the same kind of network behind language models — but tiny: 2.4 million parameters, a thousand times smaller than a chatbot. Instead of words it reads <b>measurements</b>: each dot becomes a token carrying brightness, time, filter, and the rock's geometry (how far, at what angle to the Sun).</p>
+      <p class="section-lede"><b>How it learned, with no labels.</b> Two games it played against itself. <b>Masking:</b> hide some dots, predict them from the rest. <b>Matching:</b> show two different months of the same rock among hundreds of others and ask — which two belong together? To win, the network must discover what stays constant about a rock across years: its rhythm and the character of its curve.</p>
+      <p class="section-lede"><b>What it produces.</b> For every rock, a <b>signature</b>: 256 numbers that summarise its flicker. Rocks with similar signatures flicker alike. Everything in the next three chapters is done with these signatures alone.</p>
+    </div>
+    <div class="panel diagram">
+      <div class="panel-head"><span>ARCHITECTURE · SCHEMATIC</span></div>
+      <svg viewBox="0 0 520 330" aria-label="Measurements become tokens, pass through a transformer, and become a signature vector">
+        <g class="dg">
+          <text x="20" y="28" class="lbl">MEASUREMENTS</text>
+          <g class="dots"><circle cx="30" cy="60" r="3"/><circle cx="48" cy="48" r="3"/><circle cx="66" cy="72" r="3"/><circle cx="84" cy="55" r="3"/><circle cx="102" cy="66" r="3"/><circle cx="120" cy="45" r="3"/><circle cx="138" cy="70" r="3"/></g>
+          <text x="20" y="92" class="sub">brightness · time · filter</text><text x="20" y="106" class="sub">distance · sun angle</text>
+          <path d="M150 60 H 190" class="arrow"/>
+          <text x="200" y="28" class="lbl">TOKENS</text>
+          <g class="tok"><rect x="200" y="45" width="14" height="30"/><rect x="218" y="45" width="14" height="30"/><rect x="236" y="45" width="14" height="30"/><rect x="254" y="45" width="14" height="30"/><rect x="272" y="45" width="14" height="30"/><rect x="290" y="45" width="14" height="30" class="red-fill"/><rect x="308" y="45" width="14" height="30"/></g>
+          <text x="200" y="92" class="sub">one token per dot</text><text x="200" y="106" class="sub">red = hidden, to be predicted</text>
+          <path d="M260 110 V 140" class="arrow"/>
+          <rect x="120" y="140" width="280" height="70" class="box"/>
+          <text x="260" y="170" class="lbl mid">TRANSFORMER · 4 LAYERS</text>
+          <text x="260" y="192" class="sub mid">attention over all dots of a 90-day window</text>
+          <path d="M260 210 V 240" class="arrow"/>
+          <text x="40" y="262" class="lbl">SIGNATURE · 256 NUMBERS</text>
+          <g class="sig" id="sig-bars"></g>
+          <text x="40" y="318" class="sub">identity half · rotation half — compared by distance</text>
+          <path d="M420 175 H 470" class="arrow"/>
+          <text x="476" y="168" class="sub">masking</text><text x="476" y="184" class="sub">matching</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="abilities">
+    <a class="ability" href="#ch4"><span class="k">ABILITY 1</span><b>FIND LOOK-ALIKES</b><span>rocks that flicker the same way</span></a>
+    <a class="ability" href="#ch5"><span class="k">ABILITY 2</span><b>HEAR THE PERIOD</b><span>read the rotation from the signature</span></a>
+    <a class="ability" href="#ch6"><span class="k">ABILITY 3</span><b>FLAG THE STRANGE</b><span>rank rocks that do not fit</span></a>
+  </div>
+  <p class="next">→ Three things a signature can do. First: finding look-alikes.</p>
+</section>
+
+<!-- CH4 -->
+<section id="ch4" class="section">
+  <p class="eyebrow">CHAPTER 4 // ABILITY 1 · LOOK-ALIKES</p>
+  <h2>ROCKS THAT FLICKER ALIKE</h2>
+  <p class="section-lede">Pick any rock. The model finds the eight whose signatures sit closest to it. We fold each one on its own period so you can judge the likeness yourself — the model never saw these periods; the folded shapes agreeing is the test. The slider changes what "alike" means: the character of the curve, or the rotation.</p>
+  <div class="search-row">
+    <input id="search" type="search" placeholder="NAME OR NUMBER — ASTRAEA, 433, EROS" autocomplete="off">
+    <button class="btn" id="random">RANDOM ROCK</button>
+  </div>
+  <div id="search-results" class="search-results"></div>
+  <div id="kin" class="kin"></div>
+  <p class="verified">VERIFIED · neighbours agree in period within ×1.20 (classical features: ×1.57; random: ×2.0) · 98% of rocks recognise themselves across disjoint epochs</p>
+  <p class="next">→ If neighbours agree in period, the signature must contain the period. Can we read it out?</p>
+</section>
+
+<!-- CH5 -->
+<section id="ch5" class="section">
+  <p class="eyebrow">CHAPTER 5 // ABILITY 2 · PERIOD</p>
+  <h2>READING THE RHYTHM FROM THE SIGNATURE</h2>
+  <p class="section-lede">A simple linear readout on the signature estimates each rock's rotation period. It is not a precision instrument — the classical method remains the measurer — but it is good enough to sort millions of rocks by rhythm without searching each one. Below, twelve rocks: fold them and compare the model's estimate with the catalogue value it never saw.</p>
+  <p class="swipe-hint">swipe →</p>
+  <div class="gallery" id="gallery"></div>
+  <p class="verified">VERIFIED · median error ×1.2 · 93% within ±1 period band · on asteroid families the model never trained on</p>
+  <h3 style="margin-top:40px">TRY IT YOURSELF</h3>
+  <p class="section-lede">Raw dots of one rock. How long is one turn? Choose — the curve folds on the true value, and the model's guess is shown beside yours.</p>
+  <div class="game panel" id="game-box"></div>
+  <p class="next">→ Most rocks spin cleanly. The interesting ones do not.</p>
+</section>
+
+<!-- CH6 -->
+<section id="ch6" class="section">
+  <p class="eyebrow">CHAPTER 6 // ABILITY 3 · ANOMALY</p>
+  <h2>THE ONES THAT DO NOT FIT</h2>
+  <p class="section-lede">Some asteroids tumble without a fixed axis. Some carry a moon that eclipses them. Some are simply unlike everything else. The model does not decide — it <b>ranks</b>: rocks whose signatures sit far from the crowd, or score high on a detector trained together with classical features. A human checks the top of the list. About every second rock in the top fifty turns out to be real.</p>
+  <div class="tabs" id="odd-tabs">
+    <button class="tab active" data-tab="tumblers">TUMBLERS</button>
+    <button class="tab" data-tab="binaries">BINARIES</button>
+    <button class="tab" data-tab="strange">STRANGEST</button>
+  </div>
+  <p class="tab-note" id="odd-note"></p>
+  <p class="swipe-hint">swipe →</p>
+  <div class="gallery" id="oddities"></div>
+  <p class="verified">VERIFIED · top-50 candidates: 48% true tumblers at a 2.4% base rate · ×4.6 rare-class enrichment in the unsupervised top-100</p>
+  <p class="next">→ Finally: where all 9,248 of them are, tonight.</p>
+</section>
+
+<!-- CH7 -->
+<section id="ch7" class="section">
+  <p class="eyebrow">CHAPTER 7 // THE MAP</p>
+  <h2>THE BELT, TONIGHT</h2>
+  <p class="section-lede">Every rock in the archive, seen from above the Solar System. Red: the rocks you met in the chapters above. Hover to identify, click to open its card. Positions are carried forward from each rock's last observation on a circular orbit — a schematic, not an ephemeris.</p>
+  <div class="panel map-panel">
+    <div class="panel-head"><span>HELIOCENTRIC · ECLIPTIC · <span id="map-date"></span></span><span><button class="btn tiny" id="map-zoom">ZOOM: BELT</button></span></div>
+    <canvas id="map-canvas"></canvas>
+    <div class="map-tip mono" id="map-tip"></div>
+  </div>
+  <div class="legend mono"><span><i class="sw white"></i>archive rock</span><span><i class="sw red"></i>on display</span><span><i class="sw ring"></i>planet orbit</span><span>main belt 2.0–3.3 AU</span></div>
+</section>
+
+<!-- CH8 SPEC -->
+<section id="ch8" class="section spec">
+  <p class="eyebrow">SPEC SHEET // FOR SCIENTISTS</p>
+  <h2>WHAT IS ACTUALLY RUNNING</h2>
+  <div class="sci-grid">
+    <div>
+      <h3>THREE REPRESENTATIONS, ONE MAP OF ROLES</h3>
+      <p>No single embedding won every axis; each role was validated separately on held-out asteroid families, with seed intervals where measured.</p>
+      <table class="tbl">
+        <tr><th>Task</th><th>Space</th><th>Evidence</th></tr>
+        <tr><td>Look-alikes / similarity (ch. 4)</td><td>xtel ⊕ sub128</td><td>neighbours within ×1.20 in period; 98% self-retrieval across disjoint epochs</td></tr>
+        <tr><td>Period readout (ch. 5)</td><td>joint_sub128</td><td>R² 0.54–0.60 on unseen families; 93% within ±1 band</td></tr>
+        <tr><td>Tumbler candidates (ch. 6)</td><td>classical + concat</td><td>AP 0.32–0.35; 48% true in top-50</td></tr>
+        <tr><td>Unsupervised strangeness (ch. 6)</td><td>model_v2_xtel</td><td>×4.6 enrichment in top-100 after real-bogus</td></tr>
+        <tr><td>Catalogue values · composition</td><td>classical</td><td>80% of periods within 5%; colour from full-series pairs</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>METHOD</h3>
+      <p>ATLAS SSCAT photometry (filters c, o) with explicit geometry; phase curves fitted and subtracted before training. Transformer over 90-day windows trained by masked reconstruction and cross-epoch contrast without labels; an accumulated periodogram enters as a token; the embedding is split into identity and rotation subspaces (128 + 128). Splits by asteroid family. Every model passes an adversarial probe for telescope, season and sky position.</p>
+      <h3>LIMITS, BY DESIGN</h3>
+      <ul>
+        <li>Not a period catalogue: 13–15% of bodies within 5% (the periodogram reaches 80%).</li>
+        <li>Blind to composition: no space, including classical features, reached the pre-registered ×2 taxonomy enrichment.</li>
+        <li>9,248 bodies is a quality-selected set (median error &lt; 0.08 mag, ≥100 points), not a ceiling — untested beyond this noise level.</li>
+        <li>Map positions are circular propagations of the last observation — schematic.</li>
+      </ul>
+      <h3>REPRODUCE</h3>
+      <p class="mono small">joint_eval.py · neighbor_coherence.py · neighbor_stability.py · stage4_anomaly.py · build_showcase.py — notebooks 01–09 bake every number on this page.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">
+  <p>DATA: ATLAS SSCAT v3 · LCDB V4.0 (PDS) · NEOWISE · ZTF/FINK. Periods: LCDB where reliable, else 2× Lomb–Scargle peak. Model estimates are linear probes of a frozen embedding — cross-validated for labelled bodies, never memorised.</p>
+  <p class="foot-row"><span>ASTEROIDFM · MIT · uv run scripts/build_showcase.py</span><a class="by big" href="https://boilerlab.ai/" target="_blank" rel="noopener"><span>A PROJECT BY</span><img src="img/boiler-lab-logo.svg" alt="Boiler Lab"></a></p>
+</footer>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card panel">
+    <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

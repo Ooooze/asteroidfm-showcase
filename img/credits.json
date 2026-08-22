@@ -1,0 +1,26 @@
+{
+ "eros": {
+  "id": "PIA02467",
+  "caption": "Eros \u00b7 NEAR Shoemaker, 2000",
+  "src": "http://images-assets.nasa.gov/image/PIA02467/PIA02467~small.jpg",
+  "bytes": 13219
+ },
+ "vesta": {
+  "id": "PIA14778",
+  "caption": "Vesta \u00b7 Dawn, 2011",
+  "src": "http://images-assets.nasa.gov/image/PIA14778/PIA14778~small.jpg",
+  "bytes": 46432
+ },
+ "ida": {
+  "id": "PIA00333",
+  "caption": "Ida and its moon Dactyl \u00b7 Galileo, 1993",
+  "src": "http://images-assets.nasa.gov/image/PIA00333/PIA00333~orig.jpg",
+  "bytes": 24999
+ },
+ "mathilde": {
+  "id": "PIA02477",
+  "caption": "Mathilde \u00b7 NEAR Shoemaker, 1997",
+  "src": "http://images-assets.nasa.gov/image/PIA02477/PIA02477~orig.jpg",
+  "bytes": 13525
+ }
+}
