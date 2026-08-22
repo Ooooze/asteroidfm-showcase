@@ -249,3 +249,7 @@ canvas{max-width:100%}
 .proof{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:-8px 0 14px}
 .proof a{color:var(--red-ink)}
 .bar-nav a{font-size:.78rem}
+
+.btn.soon{opacity:.55;cursor:default;border-style:dashed}
+.btn.soon small{font-size:.62rem;letter-spacing:.12em;color:var(--muted)}
+.cta{margin-top:26px}
