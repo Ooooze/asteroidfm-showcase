@@ -253,3 +253,6 @@ canvas{max-width:100%}
 .btn.soon{opacity:.55;cursor:default;border-style:dashed}
 .btn.soon small{font-size:.62rem;letter-spacing:.12em;color:var(--muted)}
 .cta{margin-top:30px}
+
+.hero h1{margin-bottom:28px}
+.hero .lede{margin-top:0}
