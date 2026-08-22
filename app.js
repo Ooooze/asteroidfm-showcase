@@ -240,9 +240,9 @@ function cosineNeighbors(idx, wRot, k = 8) {
   }
   return best.map(b => DATA.objects[b.i]);
 }
-async function showKin(o) {
+async function showKin(o, writeHash = true) {
   const box = $("#kin");
-  history.replaceState(null, "", `#kin/${o.id}`);
+  if (writeHash) history.replaceState(null, "", `#kin/${o.id}`);
   const si = $("#search"); if (si) si.value = `${label(o)} ${numLabel(o)}`;
   box.innerHTML = `
     <div class="query panel">
@@ -538,7 +538,7 @@ function belt() {
   addEventListener("hashchange", () => route(false));
   route(true);
   // Look-alikes never opens empty: Eros (433) — the rock from the photos in Chapter 1.
-  if (!location.hash.startsWith("#kin/")) { const eros = BY_ID.get("00433"); if (eros) showKin(eros); }
+  if (!location.hash.startsWith("#kin/")) { const eros = BY_ID.get("00433"); if (eros) showKin(eros, false); }   // no hash on auto-preload: a reload must stay at the top
   const cta = $("#cta-explore");
   if (cta) cta.onclick = e => { e.preventDefault(); const o = BY_ID.get("00433"); if (o) showKin(o); $("#ch4").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); };
 })();
