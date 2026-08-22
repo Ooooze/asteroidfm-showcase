@@ -48,9 +48,9 @@
   <h2>WHY A ROCK BLINKS</h2>
   <div class="two">
     <div>
-      <p class="section-lede">An asteroid is a lump of rock or metal, a few kilometres across, left over from the birth of the Solar System. It is not round. And it spins — typically once every few hours.</p>
-      <p class="section-lede">As it turns, it shows the Sun a wide face, then a narrow one. The sunlight it reflects toward us rises and falls. That rise and fall is its <b>light curve</b>, and it is the only thing a distant telescope can see of the rock's shape. Two humps per turn: one for each long side.</p>
-      <p class="section-lede">On the right: a simulated rock and the brightness it would send to Earth. Drag the slider to squash it.</p>
+      <p class="section-lede">An asteroid is a lump of rock a few kilometres across. Not round. Spinning, once every few hours.</p>
+      <p class="section-lede">Wide face, narrow face, wide face: the sunlight it reflects rises and falls. That is its <b>light curve</b> — the only thing a telescope can see of its shape. Two humps per turn, one per long side.</p>
+      <p class="section-lede">Right: a simulated rock and its brightness. Drag the slider to squash it.</p>
     </div>
     <div class="rock">
       <div class="panel"><div class="panel-head"><span>SIMULATED BODY</span><span id="rock-phase">φ 0°</span></div><canvas id="rock-canvas"></canvas></div>
@@ -65,22 +65,22 @@
     <figure><img src="img/ida.jpg" alt="Asteroid Ida with its moon Dactyl, Galileo"><figcaption><b>(243) IDA + DACTYL</b>Galileo, 1993 · 32 km · a rock with a moon</figcaption></figure>
     <figure><img src="img/mathilde.jpg" alt="Asteroid Mathilde photographed by NEAR Shoemaker"><figcaption><b>(253) MATHILDE</b>NEAR Shoemaker, 1997 · 53 km · spins in 17.4 days</figcaption></figure>
   </div>
-  <p class="note">Only a few dozen asteroids have ever been photographed up close. For the other hundreds of thousands — including every rock on this page — the flicker is all we have. Images: NASA/JPL-Caltech, public domain.</p>
-  <p class="next">→ So the light curve carries the rock's shape and spin. The catch is what a telescope actually records.</p>
+  <p class="note">Only a few dozen asteroids have ever been photographed up close. For every rock on this page, the flicker is all we have. Images: NASA/JPL-Caltech.</p>
+  <p class="next">→ The flicker carries shape and spin. The catch: what a telescope actually records.</p>
 </section>
 
 <!-- CH2 -->
 <section id="ch2" class="section">
   <p class="eyebrow">CHAPTER 2 // THE TELESCOPE</p>
   <h2>WHAT THE TELESCOPE ACTUALLY SEES</h2>
-  <p class="section-lede">A survey telescope like ATLAS does not stare at one asteroid. It sweeps the whole sky and catches each rock whenever it happens to pass: a few measurements one night, nothing for weeks. Years of a rock's life arrive as a few thousand scattered dots — this is the raw material, for one real body:</p>
+  <p class="section-lede">A survey telescope doesn't stare at one rock. It sweeps the sky and catches each one in passing: a few dots a night, nothing for weeks. Years of a rock's life — a few thousand scattered dots. One real body:</p>
   <div class="panel hero-panel">
     <div class="panel-head"><span>RAW PHOTOMETRY · <span id="hero-caption"></span></span><span id="hero-axis">5 YEARS →</span></div>
     <canvas id="hero-canvas"></canvas>
-    <div class="panel-foot"><button class="btn primary" id="hero-fold">FOLD THE NOISE</button><span class="note">Wrap the best 90 days of observations on the rock's rotation period — and the shape from Chapter 1 appears.</span></div>
+    <div class="panel-foot"><button class="btn primary" id="hero-fold">FOLD THE NOISE</button><span class="note">Wrap 90 days of dots on the rotation period — the shape from Chapter 1 appears.</span></div>
   </div>
-  <p class="section-lede">Folding works when you already know the period. Finding it is the classical job of astronomy: try every possible period and keep the one that makes the dots line up. It works — for one rock at a time. The next sky survey, Rubin/LSST, will deliver <b>millions</b> of rocks. That is where the model comes in.</p>
-  <p class="next">→ What if a machine could learn the rhythm directly from the dots, for all rocks at once?</p>
+  <p class="section-lede">Folding needs the period. Classical astronomy finds it by trying every period until the dots line up — one rock at a time, one number per rock. The next survey, Rubin/LSST, brings <b>millions</b> of rocks and questions a period can't answer.</p>
+  <p class="next">→ What if a machine learned the rhythm straight from the dots?</p>
 </section>
 
 <!-- CH3 -->
@@ -89,9 +89,9 @@
   <h2>A NETWORK THAT LEARNED WITHOUT BEING TAUGHT</h2>
   <div class="two">
     <div>
-      <p class="section-lede"><b>What it is.</b> A transformer — the same kind of network behind language models — but tiny: 2.3 million parameters at inference (2.8 million with the training-only heads), tens of thousands of times smaller than a chatbot. The look-alike search pairs it with an older 0.6-million sibling. Instead of words it reads <b>measurements</b>: each dot becomes a token carrying brightness, time, filter, and the rock's geometry (how far, at what angle to the Sun).</p>
-      <p class="section-lede"><b>How it learned, almost without labels.</b> Two games it played against itself. <b>Masking:</b> hide some dots, predict them from the rest. <b>Matching:</b> show two different months of the same rock among hundreds of others and ask — which two belong together? To win, the network must discover what stays constant about a rock across years: its rhythm and the character of its curve. One small auxiliary head was also shown the catalogue <em>period band</em> (fast / medium / slow) for rocks in the training families — never the value. Every number on this page is measured on families the network never trained on; a fully label-free variant loses only 0.05 in R².</p>
-      <p class="section-lede"><b>What it produces.</b> For every rock, a <b>signature</b>: 256 numbers that summarise its flicker. Rocks with similar signatures flicker alike. Everything in the next three chapters is done with these signatures alone.</p>
+      <p class="section-lede"><b>What it is.</b> A transformer — the kind of network behind language models — but tiny: 2.3 million parameters, tens of thousands of times smaller than a chatbot. Instead of words it reads dots: brightness, time, filter, and where the rock was relative to the Sun.</p>
+      <p class="section-lede"><b>How it learned.</b> Two games against itself. <b>Masking:</b> hide some dots, predict them. <b>Matching:</b> two months of the same rock among hundreds of others — which two belong together? To win it must find what stays constant about a rock across years: its rhythm and the character of its curve. (One small head also saw coarse period bands — fast / medium / slow — for training rocks. Every number here is measured on rocks it never trained on.)</p>
+      <p class="section-lede"><b>What it makes.</b> A <b>signature</b> per rock: 256 numbers summarising its flicker. Similar signatures, similar flicker. The next three chapters use nothing else.</p>
     </div>
     <div class="panel diagram">
       <div class="panel-head"><span>ARCHITECTURE · SCHEMATIC</span></div>
@@ -123,14 +123,14 @@
     <a class="ability" href="#ch5"><span class="k">ABILITY 2</span><b>HEAR THE PERIOD</b><span>read the rotation from the signature</span></a>
     <a class="ability" href="#ch6"><span class="k">ABILITY 3</span><b>FLAG THE STRANGE</b><span>rank rocks that do not fit</span></a>
   </div>
-  <p class="next">→ Three things a signature can do. First: finding look-alikes.</p>
+  <p class="next">→ Three things a signature can do.</p>
 </section>
 
 <!-- CH4 -->
 <section id="ch4" class="section">
   <p class="eyebrow">CHAPTER 4 // ABILITY 1 · LOOK-ALIKES</p>
   <h2>ROCKS THAT FLICKER ALIKE</h2>
-  <p class="section-lede">Pick any rock. The model finds the eight whose signatures sit closest to it. We fold each one on its catalogue period so you can judge the likeness yourself — the periods come from the catalogue, not from the model; the folded shapes agreeing is the test. The slider changes what "alike" means: the character of the curve, or the rotation.</p>
+  <p class="section-lede">Pick a rock. The model returns the eight closest signatures, each folded on its catalogue period — judge the likeness yourself. The slider changes what "alike" means: curve character, or rotation.</p>
   <div class="search-row">
     <input id="search" type="search" placeholder="NAME OR NUMBER — ASTRAEA, 433, EROS" autocomplete="off">
     <button class="btn" id="random">RANDOM ROCK</button>
@@ -138,28 +138,28 @@
   <div id="search-results" class="search-results"></div>
   <div id="kin" class="kin"></div>
   <p class="verified">VERIFIED · neighbours agree in period within ×1.20 (classical features: ×1.57; random: ×2.0) · 98% of rocks recognise themselves across disjoint epochs in the product build (69% from the raw curve alone)</p>
-  <p class="next">→ If neighbours agree in period, the signature must contain the period. Can we read it out?</p>
+  <p class="next">→ If look-alikes share a period, the signature holds the period. Can we read it out?</p>
 </section>
 
 <!-- CH5 -->
 <section id="ch5" class="section">
   <p class="eyebrow">CHAPTER 5 // ABILITY 2 · PERIOD</p>
   <h2>READING THE RHYTHM FROM THE SIGNATURE</h2>
-  <p class="section-lede">A simple linear readout on the signature estimates each rock's rotation period. It is not a precision instrument — the classical method remains the measurer — but it is good enough to sort millions of rocks by rhythm without searching each one. Below, twelve rocks from families the model never trained on: fold them and compare the model's estimate with the catalogue value.</p>
+  <p class="section-lede">A linear readout of the signature estimates the period. Not a precision instrument — the classical method stays the measurer — but enough to sort millions of rocks by rhythm without searching each one. Twelve rocks the model never trained on: fold, compare its estimate with the catalogue.</p>
   <p class="swipe-hint">swipe →</p>
   <div class="gallery" id="gallery"></div>
   <p class="verified">VERIFIED · median error ×1.2 · 93% within ±1 period band · on asteroid families the model never trained on</p>
   <h3 style="margin-top:40px">TRY IT YOURSELF</h3>
-  <p class="section-lede">Raw dots of one rock. How long is one turn? Choose — the curve folds on the true value, and the model's guess is shown beside yours.</p>
+  <p class="section-lede">One rock, raw dots. How long is one turn? Pick — the curve folds on the truth, the model's guess beside yours.</p>
   <div class="game panel" id="game-box"></div>
-  <p class="next">→ Most rocks spin cleanly. The interesting ones do not.</p>
+  <p class="next">→ Most rocks spin cleanly. The interesting ones don't.</p>
 </section>
 
 <!-- CH6 -->
 <section id="ch6" class="section">
   <p class="eyebrow">CHAPTER 6 // ABILITY 3 · ANOMALY</p>
   <h2>THE ONES THAT DO NOT FIT</h2>
-  <p class="section-lede">Some asteroids tumble without a fixed axis. Some carry a moon that eclipses them. Some are simply unlike everything else. The model does not decide — it <b>ranks</b>: rocks whose signatures sit far from the crowd, or score high on a detector trained together with classical features. A human checks the top of the list. About every second rock in the top fifty turns out to be real.</p>
+  <p class="section-lede">Some asteroids tumble without an axis. Some carry a moon. Some are simply unlike the rest. The model doesn't decide — it <b>ranks</b> candidates for a human to check. Every second rock in its top fifty is real.</p>
   <div class="tabs" id="odd-tabs">
     <button class="tab active" data-tab="tumblers">TUMBLERS</button>
     <button class="tab" data-tab="binaries">BINARIES</button>
@@ -169,14 +169,14 @@
   <p class="swipe-hint">swipe →</p>
   <div class="gallery" id="oddities"></div>
   <p class="verified">VERIFIED · top-50 candidates: 48% true tumblers at a 2.4% base rate · ×4.6 rare-class enrichment in the unsupervised top-100</p>
-  <p class="next">→ Finally: where all 9,248 of them are, tonight.</p>
+  <p class="next">→ Finally: where they all are, tonight.</p>
 </section>
 
 <!-- CH7 -->
 <section id="ch7" class="section">
   <p class="eyebrow">CHAPTER 7 // THE MAP</p>
   <h2>THE BELT, TONIGHT</h2>
-  <p class="section-lede">Every rock in the archive, seen from above the Solar System. Red: the rocks you met in the chapters above. Hover to identify, click to open its card. Positions are carried forward from each rock's last observation on a circular orbit — a schematic, not an ephemeris.</p>
+  <p class="section-lede">All 9,248 rocks from above the Solar System. Red: the ones you met above. Hover to identify, click to open. Positions are schematic — last observation carried forward on a circular orbit.</p>
   <div class="panel map-panel">
     <div class="panel-head"><span>HELIOCENTRIC · ECLIPTIC · <span id="map-date"></span></span><span><button class="btn tiny" id="map-zoom">ZOOM: BELT</button></span></div>
     <canvas id="map-canvas"></canvas>
@@ -224,15 +224,15 @@
   <h2>WHAT IT IS FOR</h2>
   <div class="two">
     <div>
-      <p class="section-lede"><b>The next sky survey.</b> The Rubin Observatory (LSST) will track millions of asteroids, not nine thousand. The classical period search scales to that — it is a parallel batch job, and it stays the measurer. What it cannot do is answer any other question: it returns one number per rock, once. A signature costs a millisecond, travels with the rock, and answers the questions a periodogram cannot — which rocks are alike, which do not fit, which deserve a closer look first.</p>
-      <p class="section-lede"><b>Finding the rare ones.</b> Tumblers, binaries, and bodies that do not fit are rare — a few percent — and they are where the physics is: collisions, spin-up by sunlight, moons. A ranked list where every second candidate is real turns a needle-in-a-haystack search into an afternoon of checking.</p>
+      <p class="section-lede"><b>The next sky survey.</b> Rubin/LSST will track millions of asteroids. Classical period search scales to that and stays the measurer — but it returns one number per rock, once. A signature costs a millisecond and answers what a periodogram can't: which rocks are alike, which don't fit, which to look at first.</p>
+      <p class="section-lede"><b>Finding the rare ones.</b> Tumblers, binaries, misfits — a few percent of rocks, and where the physics is. A list where every second candidate is real turns a haystack into an afternoon.</p>
     </div>
     <div>
-      <p class="section-lede"><b>Search by likeness.</b> "Show me rocks that flicker like this one" is a question no catalogue can answer today. Signatures make it a lookup — for matching the same body across surveys and epochs, for grouping families of fragments, for spotting when a rock's rhythm changes.</p>
-      <p class="section-lede"><b>Beyond asteroids.</b> Nothing in the method knows it is looking at rocks. Any sparse, irregularly sampled signal with a hidden rhythm and known nuisance geometry — variable stars, satellites, instrument telemetry — can be read the same way: subtract what you already understand, let a small model learn what is left, and keep the classical instrument as the measurer.</p>
+      <p class="section-lede"><b>Search by likeness.</b> "Rocks that flicker like this one" — no catalogue can answer that today. Signatures make it a lookup: matching a body across surveys, grouping fragments, noticing when a rhythm changes.</p>
+      <p class="section-lede"><b>Beyond asteroids.</b> The method doesn't know it's looking at rocks. Any sparse signal with a hidden rhythm — variable stars, satellites, telemetry — reads the same way: subtract what you understand, let a small model learn the rest, keep the classical instrument as the measurer.</p>
     </div>
   </div>
-  <p class="next">→ Built by <a href="https://boilerlab.ai/" target="_blank" rel="noopener">Boiler Lab</a>. Every number on this page comes from a held-out test, and the limits are on the spec sheet above.</p>
+  <p class="next">→ Built by <a href="https://boilerlab.ai/" target="_blank" rel="noopener">Boiler Lab</a>. Every number here is from a held-out test; the limits are on the spec sheet.</p>
 </section>
 
 <footer class="mono">
