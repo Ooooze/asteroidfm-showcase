@@ -177,7 +177,6 @@ async function hero() {
     $("#hero-axis").textContent = folded ? `ONE ROTATION · ${fmt(P)} H →` : "5 YEARS →";
   };
   btn.onclick = toggle;
-  setTimeout(() => { if (!folded) toggle(); }, 2200);
 }
 
 /* ---------- room I ---------- */
