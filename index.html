@@ -29,7 +29,7 @@
     <div><b>9,248</b><span>asteroids</span></div>
     <div><b id="stat-obs">24M</b><span>measurements</span></div>
     <div><b>×1.2</b><span>median period error, unseen families</span></div>
-    <div><b>2.4M</b><span>parameters — a small model</span></div>
+    <div><b>2.3M</b><span>parameters — a small model</span></div>
   </div>
   <ol class="journey">
     <li><a href="#ch1">The rock</a></li><li><a href="#ch2">The telescope</a></li><li><a href="#ch3">The model</a></li><li><a href="#ch4">Look-alikes</a></li><li><a href="#ch5">Period</a></li><li><a href="#ch6">Anomalies</a></li><li><a href="#ch7">The map</a></li>
@@ -83,7 +83,7 @@
   <h2>A NETWORK THAT LEARNED WITHOUT BEING TAUGHT</h2>
   <div class="two">
     <div>
-      <p class="section-lede"><b>What it is.</b> A transformer — the same kind of network behind language models — but tiny: 2.4 million parameters, tens of thousands of times smaller than a chatbot. Instead of words it reads <b>measurements</b>: each dot becomes a token carrying brightness, time, filter, and the rock's geometry (how far, at what angle to the Sun).</p>
+      <p class="section-lede"><b>What it is.</b> A transformer — the same kind of network behind language models — but tiny: 2.3 million parameters at inference (2.8 million with the training-only heads), tens of thousands of times smaller than a chatbot. The look-alike search pairs it with an older 0.6-million sibling. Instead of words it reads <b>measurements</b>: each dot becomes a token carrying brightness, time, filter, and the rock's geometry (how far, at what angle to the Sun).</p>
       <p class="section-lede"><b>How it learned, almost without labels.</b> Two games it played against itself. <b>Masking:</b> hide some dots, predict them from the rest. <b>Matching:</b> show two different months of the same rock among hundreds of others and ask — which two belong together? To win, the network must discover what stays constant about a rock across years: its rhythm and the character of its curve. One small auxiliary head was also shown the catalogue <em>period band</em> (fast / medium / slow) for rocks in the training families — never the value. Every number on this page is measured on families the network never trained on; a fully label-free variant loses only 0.05 in R².</p>
       <p class="section-lede"><b>What it produces.</b> For every rock, a <b>signature</b>: 256 numbers that summarise its flicker. Rocks with similar signatures flicker alike. Everything in the next three chapters is done with these signatures alone.</p>
     </div>
